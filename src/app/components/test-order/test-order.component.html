@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <h4>🧾 Test Order</h4>
+
+  <div class="card p-3 mb-3">
+    <div class="row g-2">
+      <div class="col">
+        <input class="form-control" placeholder="Patient Name" [(ngModel)]="orderForm.patientName">
+      </div>
+      <div class="col">
+        <input class="form-control" placeholder="Phone" [(ngModel)]="orderForm.phone">
+      </div>
+      <div class="col">
+        <select class="form-control" [(ngModel)]="orderForm.testId">
+          <option [ngValue]="null">Select Test</option>
+          <option *ngFor="let t of tests" [value]="t.id">
+            {{t.testName}}
+          </option>
+        </select>
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-success" (click)="save()">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <table class="table table-striped">
+    <tr>
+      <th>Order No</th><th>Patient</th><th>Test</th><th>Status</th>
+    </tr>
+    <tr *ngFor="let o of orders">
+      <td>{{o.orderNumber}}</td>
+      <td>{{o.patientName}}</td>
+      <td>{{o.testName}}</td>
+      <td>
+        <span class="badge bg-warning" *ngIf="o.status==='PENDING'">Pending</span>
+        <span class="badge bg-success" *ngIf="o.status==='COMPLETED'">Completed</span>
+      </td>
+    </tr>
+  </table>
+</div>

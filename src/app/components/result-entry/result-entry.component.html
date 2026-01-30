@@ -1,0 +1,13 @@
+<div class="card p-3">
+  <select class="form-control mb-2" [(ngModel)]="resultForm.orderId">
+    <option [ngValue]="null">Select Pending Order</option>
+    <option *ngFor="let o of orders" [ngValue]="o.id">
+      {{ o.orderNumber }} - {{ o.patientName }} - {{ o.testName }}
+    </option>
+  </select>
+
+  <input class="form-control mb-2" placeholder="Result Value" [(ngModel)]="resultForm.resultValue">
+  <textarea class="form-control mb-2" placeholder="Technician Notes" [(ngModel)]="resultForm.technicianNotes"></textarea>
+
+  <button class="btn btn-primary" (click)="submit()">Submit Result</button>
+</div>

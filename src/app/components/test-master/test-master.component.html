@@ -1,0 +1,47 @@
+<div class="container mt-4">
+  <h4>🧪 Test Master</h4>
+
+  <!-- Add Test -->
+  <div class="card p-3 mb-3">
+    <div class="row g-2">
+      <div class="col">
+        <input class="form-control" placeholder="Test Name" [(ngModel)]="testForm.testName">
+      </div>
+      <div class="col">
+        <input class="form-control" placeholder="Test Code" [(ngModel)]="testForm.testCode">
+      </div>
+      <div class="col">
+        <input class="form-control" placeholder="Sample Type" [(ngModel)]="testForm.sampleType">
+      </div>
+      <div class="col">
+        <input class="form-control" placeholder="Normal Range" [(ngModel)]="testForm.normalRange">
+      </div>
+      <div class="col">
+        <input type="number" class="form-control" placeholder="Price" [(ngModel)]="testForm.price">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-primary" (click)="save()">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <input class="form-control mb-2"
+         placeholder="Search by name"
+         [(ngModel)]="search"
+         (keyup)="loadTests()">
+
+  <!-- List -->
+  <table class="table table-bordered">
+    <tr>
+      <th>Name</th><th>Code</th><th>Sample</th><th>Range</th><th>Price</th>
+    </tr>
+    <tr *ngFor="let t of tests">
+      <td>{{t.testName}}</td>
+      <td>{{t.testCode}}</td>
+      <td>{{t.sampleType}}</td>
+      <td>{{t.normalRange}}</td>
+      <td>{{t.price}}</td>
+    </tr>
+  </table>
+</div>
